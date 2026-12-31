@@ -154,6 +154,11 @@ class OOT_Properties(bpy.types.PropertyGroup):
     )
     oot_decomp_path: bpy.props.StringProperty(subtype="DIR_PATH")
     mm_decomp_path: bpy.props.StringProperty(subtype="DIR_PATH")
+    show_actor_models: bpy.props.BoolProperty(
+        name="Show Actor Models",
+        description="Show the project's models of actors at their empties. They are never exported or saved",
+        default=True,
+    )
 
     # internal
     global_actor_cs_count: bpy.props.IntProperty(min=0, default=0)

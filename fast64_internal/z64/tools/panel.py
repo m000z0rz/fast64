@@ -1,6 +1,7 @@
 from bpy.utils import register_class, unregister_class
 from ...panels import OOT_Panel
 from ..utility import is_oot_features
+from .actor_models import ACTOR_MODELS_FOLDER, actor_models_register, actor_models_unregister
 from .add_player import Z64_AddPlayer
 from .operators import (
     OOT_AddWaterBox,
@@ -14,6 +15,7 @@ from .operators import (
     Z64_AddAnimatedMaterial,
     Z64_AddActorCutscenes,
 )
+from .project_files import find_in_project
 
 
 class OoT_ToolsPanel(OOT_Panel):
@@ -43,6 +45,9 @@ class OoT_ToolsPanel(OOT_Panel):
             col.operator(Z64_AddActorCutscenes.bl_idname)
 
         self.layout.operator(Z64_AddPlayer.bl_idname)
+
+        if find_in_project(ACTOR_MODELS_FOLDER) is not None:
+            self.layout.prop(context.scene.fast64.oot, "show_actor_models")
 
 
 oot_operator_panel_classes = [
@@ -77,8 +82,10 @@ def oot_operator_panel_unregister():
 def oot_operator_register():
     for cls in toolOpsToRegister:
         register_class(cls)
+    actor_models_register()
 
 
 def oot_operator_unregister():
+    actor_models_unregister()
     for cls in reversed(toolOpsToRegister):
         unregister_class(cls)
