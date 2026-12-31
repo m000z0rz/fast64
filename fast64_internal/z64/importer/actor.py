@@ -181,7 +181,7 @@ def parseSpawnList(
             spawnMatch, nestedBrackets
         )
         spawnIndex, roomIndex = [value for value in entranceList if value[0] == index][0]
-        actorHash = (actorID, position, rotation, actorParam, spawnIndex, roomIndex)
+        actorHash = (actorID, position, rotation, spawn_flags, actorParam, spawnIndex, roomIndex)
 
         if not sharedSceneData.addHeaderIfItemExists(actorHash, "Entrance", headerIndex):
             spawnObj = createEmptyWithTransform(position, get_actor_rotation(actorID, rotation))
@@ -193,6 +193,10 @@ def parseSpawnList(
             spawnProp.spawnIndex = spawnIndex
             spawnProp.customActor = actorID != "ACTOR_PLAYER"
             actorProp = spawnProp.actor
+
+            if not is_oot_features():
+                actorProp.actor_cs_index = spawn_flags[1]
+
             setCustomProperty(actorProp, "actor_id", actorID, game_data.z64.actors.ootEnumActorID)
             set_actor_params(actorProp, actorID, actorParam)
             handleActorWithRotAsParam(actorProp, actorID, rotation if game_data.z64.is_oot() else spawn_flags)

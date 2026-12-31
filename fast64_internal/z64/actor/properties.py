@@ -785,6 +785,10 @@ class OOTEntranceProperty(PropertyGroup):
         else:
             paramBox.prop(self.actor, "params_custom", text="")
 
+        if not is_oot_features():
+            prop_split(box, self.actor, "actor_cs_index", "Actor CS Index")
+            box.label(text="First 'CutsceneEntry' of the player's cutscenes, usually 0 (127: none).", icon="INFO")
+
         headerProps: OOTActorHeaderProperty = entranceProp.actor.headerSettings
         headerProps.draw_props(box, "Entrance", altSceneProp, objName)
 
