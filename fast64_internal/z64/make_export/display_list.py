@@ -4,14 +4,14 @@ from bpy.types import Object
 
 from ...f3d.f3d_gbi import DLFormat
 from ..f3d.operators import ootConvertMeshToC
-from .object_export import ObjectExport, ObjectExportProperties
+from .object_export import MeshExport, MeshExportProperties
 
 
-class Z64_MakeDisplayListProperties(ObjectExportProperties):
+class Z64_MakeDisplayListProperties(MeshExportProperties):
     pass
 
 
-class DisplayListExport(ObjectExport):
+class DisplayListExport(MeshExport):
     key = "display_list"
     label = "Display List"
     properties = Z64_MakeDisplayListProperties

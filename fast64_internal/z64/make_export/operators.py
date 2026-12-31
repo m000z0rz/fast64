@@ -101,7 +101,7 @@ class Z64_MakeExport(Operator):
                 exports = [
                     export
                     for export in exports
-                    if self.only in {os.path.splitext(os.path.basename(path))[0] for path in export.outputs()}
+                    if self.only in {os.path.basename(path).split(".")[0] for path in export.outputs()}
                 ]
                 if not exports:
                     raise PluginError(f'No declared export writes a file named "{self.only}".')

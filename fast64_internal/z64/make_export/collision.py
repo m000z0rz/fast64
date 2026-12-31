@@ -5,10 +5,10 @@ from bpy.types import Object, UILayout
 
 from ...utility import toAlnum
 from ..exporter.collision import CollisionHeader
-from .object_export import ObjectExport, ObjectExportProperties
+from .object_export import MeshExport, MeshExportProperties
 
 
-class Z64_MakeCollisionProperties(ObjectExportProperties):
+class Z64_MakeCollisionProperties(MeshExportProperties):
     include_children: BoolProperty(name="Include Child Objects", default=True)
 
     def draw_props(self, layout: UILayout):
@@ -16,7 +16,7 @@ class Z64_MakeCollisionProperties(ObjectExportProperties):
         layout.prop(self, "include_children")
 
 
-class CollisionExport(ObjectExport):
+class CollisionExport(MeshExport):
     key = "collision"
     label = "Collision"
     properties = Z64_MakeCollisionProperties

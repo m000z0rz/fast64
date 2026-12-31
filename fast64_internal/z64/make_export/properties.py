@@ -4,8 +4,9 @@ from bpy.utils import register_class, unregister_class
 
 from .collision import CollisionExport
 from .display_list import DisplayListExport
+from .icon import IconExport
 
-object_export_types = (DisplayListExport, CollisionExport)
+object_export_types = (DisplayListExport, CollisionExport, IconExport)
 
 
 class Z64_MakeExports(PropertyGroup):
@@ -26,11 +27,13 @@ class Z64_MakeExportPanel(Panel):
         return (
             context.scene.gameEditorMode in {"OOT", "MM"}
             and context.object is not None
-            and context.object.type == "MESH"
+            and any(context.object.type == t.object_type for t in object_export_types)
         )
 
     def draw(self, context):
         for export_type in object_export_types:
+            if context.object.type != export_type.object_type:
+                continue
             props = export_type.get_props(context.object)
             box = self.layout.box().column()
             box.prop(props, "enabled", text=export_type.label)
