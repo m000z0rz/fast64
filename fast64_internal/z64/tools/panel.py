@@ -1,6 +1,7 @@
 from bpy.utils import register_class, unregister_class
 from ...panels import OOT_Panel
 from ..utility import is_oot_features
+from .add_player import Z64_AddPlayer
 from .operators import (
     OOT_AddWaterBox,
     OOT_AddDoor,
@@ -41,6 +42,8 @@ class OoT_ToolsPanel(OOT_Panel):
             col.operator(Z64_AddAnimatedMaterial.bl_idname)
             col.operator(Z64_AddActorCutscenes.bl_idname)
 
+        self.layout.operator(Z64_AddPlayer.bl_idname)
+
 
 oot_operator_panel_classes = [
     OoT_ToolsPanel,
@@ -57,6 +60,7 @@ toolOpsToRegister = [
     OOTQuickImport,
     Z64_AddAnimatedMaterial,
     Z64_AddActorCutscenes,
+    Z64_AddPlayer,
 ]
 
 
