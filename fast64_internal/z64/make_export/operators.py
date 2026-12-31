@@ -9,8 +9,9 @@ from bpy.utils import register_class, unregister_class
 from ...game_data import game_data
 from ...utility import PluginError, raisePluginError
 from .properties import object_export_types
+from .scene import Z64SceneExport
 
-export_types = object_export_types
+export_types = (*object_export_types, Z64SceneExport)
 
 
 def find_exports(context):

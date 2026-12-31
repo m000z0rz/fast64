@@ -15,7 +15,6 @@ from ..constants import ootEnumSceneID, mm_enum_scene_id
 from ..importer import parseScene
 
 from ..exporter import SceneExport, Files
-from .makefile import Z64_WriteSceneMakefile
 
 
 def run_ops_without_view_layer_update(func):
@@ -285,7 +284,6 @@ classes = (
     MM_SearchSceneEnumOperator,
     OOT_ImportScene,
     OOT_ExportScene,
-    Z64_WriteSceneMakefile,
     OOT_RemoveScene,
 )
 
