@@ -1,20 +1,13 @@
-from pathlib import Path
-
 import bpy
 
 from bpy.props import StringProperty
 from bpy.types import Operator
 
 from ...utility import PluginError, raisePluginError
+from .project_files import find_in_project
 
 # Optional file in the project the .blend belongs to. Each of its collections is a version of the player to add
 PLAYER_FILE = "mod_assets/stand_ins/player.blend"
-
-
-def find_player_file() -> Path | None:
-    """Looks for the file from each folder above the open .blend"""
-    folders = Path(bpy.data.filepath).parents if bpy.data.is_saved else []
-    return next((folder / PLAYER_FILE for folder in folders if (folder / PLAYER_FILE).is_file()), None)
 
 
 class Z64_AddPlayer(Operator):
@@ -32,7 +25,7 @@ class Z64_AddPlayer(Operator):
         if context.mode != "OBJECT":
             cls.poll_message_set("Only works in object mode")
             return False
-        if find_player_file() is None:
+        if find_in_project(PLAYER_FILE) is None:
             cls.poll_message_set(f"No {PLAYER_FILE} in any folder above this .blend")
             return False
         return True
@@ -61,7 +54,7 @@ class Z64_AddPlayer(Operator):
                 raise PluginError(f'{PLAYER_FILE} has no collection named "{version}".')
 
             # Linking keeps the scene small and follows changes to the file
-            with bpy.data.libraries.load(str(find_player_file()), link=True, relative=True) as (_, data):
+            with bpy.data.libraries.load(str(find_in_project(PLAYER_FILE)), link=True, relative=True) as (_, data):
                 data.collections = [version]
             if data.collections[0] is None:
                 raise PluginError(f'Could not read "{version}" from {PLAYER_FILE}.')
@@ -97,7 +90,7 @@ class Z64_AddPlayer(Operator):
 
     @staticmethod
     def get_versions() -> list[str]:
-        with bpy.data.libraries.load(str(find_player_file()), link=True) as (data, _):
+        with bpy.data.libraries.load(str(find_in_project(PLAYER_FILE)), link=True) as (data, _):
             versions = sorted(data.collections)
         if not versions:
             raise PluginError(f"{PLAYER_FILE} has no collections.")
