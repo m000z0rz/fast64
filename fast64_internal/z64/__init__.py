@@ -72,6 +72,15 @@ from .animated_mats.properties import (
 
 from .actor_cutscene.properties import actor_cs_register, actor_cs_unregister
 
+from .make_export import (
+    make_export_ops_register,
+    make_export_ops_unregister,
+    make_export_panels_register,
+    make_export_panels_unregister,
+    make_export_props_register,
+    make_export_props_unregister,
+)
+
 from .hackeroot.operators import hackeroot_ops_register, hackeroot_ops_unregister
 from .hackeroot.properties import HackerOoTSettings, hackeroot_props_register, hackeroot_props_unregister
 from .hackeroot.panels import hackeroot_panels_register, hackeroot_panels_unregister
@@ -231,9 +240,11 @@ def oot_panel_register():
     anim_panels_register()
     skeleton_panels_register()
     animated_mats_panels_register()
+    make_export_panels_register()
 
 
 def oot_panel_unregister():
+    make_export_panels_unregister()
     animated_mats_panels_unregister()
     skeleton_panels_unregister()
     anim_panels_unregister()
@@ -261,6 +272,7 @@ def z64_register_ops():
     cutscene_ops_register()
     f3d_ops_register()
     csMotion_ops_register()
+    make_export_ops_register()
 
 
 def oot_register(registerPanels):
@@ -285,6 +297,7 @@ def oot_register(registerPanels):
     file_register()
     anim_props_register()
     actor_cs_register()
+    make_export_props_register()
 
     csMotion_props_register()
     csMotion_preview_register()
@@ -299,6 +312,7 @@ def oot_register(registerPanels):
 def z64_unregister_ops():
     from .actor.operators import actor_ops_unregister
 
+    make_export_ops_unregister()
     csMotion_ops_unregister()
     f3d_ops_unregister()
     cutscene_ops_unregister()
@@ -319,6 +333,7 @@ def oot_unregister(unregisterPanels: bool):
 
     z64_unregister_ops()
 
+    make_export_props_unregister()
     actor_cs_unregister()
     oot_operator_unregister()
     collections_unregister()
