@@ -46,5 +46,6 @@ class DisplayListExport(ObjectExport):
             flipbookUses2DArray=False,
             flipbookArrayIndex2D=0,
         )
-        # Textures are always embedded: PNGs next to the C files would be outputs make doesn't know about
+        # Textures are embedded in the C by choice, whatever the .blend's Save Textures setting, so that an export is
+        # just a .c and a .h. Exporting PNGs instead would mean listing them in outputs() for make to convert
         ootConvertMeshToC(self.obj, self.transform(), DLFormat.Static, False, settings, self.symbol)

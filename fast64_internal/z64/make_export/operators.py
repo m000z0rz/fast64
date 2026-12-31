@@ -34,6 +34,16 @@ def find_exports(context):
     return exports
 
 
+def find_texture_files(context):
+    """Returns the image files that materials in the scene read. Packed images are part of the .blend"""
+
+    materials = {slot.material for obj in context.scene.objects for slot in obj.material_slots if slot.material}
+    images = {tex.tex for mat in materials if mat.is_f3d for tex in (mat.f3d_mat.tex0, mat.f3d_mat.tex1) if tex.tex}
+    paths = {bpy.path.abspath(image.filepath) for image in images if image.filepath and not image.packed_file}
+    # Skip missing files: they may belong to a material that isn't exported, and if not the export reports them
+    return sorted(path for path in paths if os.path.isfile(path))
+
+
 class Z64_MakeListExports(Operator):
     """Write a makefile that lists the files this .blend exports"""
 
@@ -49,7 +59,7 @@ class Z64_MakeListExports(Operator):
             root = os.path.realpath(self.root)
 
             def make_path(path):
-                return os.path.relpath(os.path.realpath(path), root)
+                return os.path.relpath(os.path.realpath(path), root).replace(" ", "\\ ")
 
             blend = make_path(context.blend_data.filepath)
             outputs = " ".join(make_path(path) for export in find_exports(context) for path in export.outputs())
@@ -57,7 +67,15 @@ class Z64_MakeListExports(Operator):
             # The including makefile owns the recipe, so this only has to say what comes from where
             lines = [f"# Generated from {blend} by Fast64"]
             if outputs:
-                lines += [f"BLEND_EXPORTS += {outputs}", f"{outputs} &: {blend}", "\t$(BLEND_EXPORT)"]
+                textures = [make_path(path) for path in find_texture_files(context)]
+                lines += [
+                    f"BLEND_EXPORTS += {outputs}",
+                    f"{outputs} &: {' '.join([blend, *textures])}",
+                    "\t$(BLEND_EXPORT)",
+                    # Without a rule, make would stop at a texture that was deleted or renamed, before it gets to
+                    # list the exports again (gcc's -MP does the same)
+                    *(f"{texture}:" for texture in textures),
+                ]
             with open(self.makefile, "w", encoding="utf-8", newline="\n") as f:
                 f.write("\n".join(lines) + "\n")
             return {"FINISHED"}
