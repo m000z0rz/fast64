@@ -27,7 +27,9 @@ class Z64_MakeIconProperties(ObjectExportProperties):
         name="Angle", description="Where the light comes from, in degrees: 90 is above, 180 is left", default=120
     )
     shadow_distance: FloatProperty(name="Distance", description="How far the shadow moves", default=3, min=0)
-    shadow_blur: FloatProperty(name="Blur", description="Softness. 0 gives a hard edge", default=3, min=0)
+    shadow_blur: FloatProperty(
+        name="Blur", description="Softness. 0 gives a hard edge, like the vanilla icons", default=0, min=0
+    )
     shadow_opacity: FloatProperty(name="Opacity", default=1, min=0, max=1, subtype="FACTOR")
 
     def draw_props(self, layout: UILayout):
