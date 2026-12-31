@@ -129,7 +129,10 @@ class Z64_ActorData:
 
         # list of tuples used by Blender's enum properties
 
-        lastIndex = max(1, *(actor.index for actor in self.actorList))
+        # Item 0 of the enum is "Custom". The OoT XML numbers actors from 1, but the MM XML numbers
+        # them from 0, so shift a 0-based list up by one or ACTOR_PLAYER would replace "Custom".
+        indexOffset = 1 if min(actor.index for actor in self.actorList) == 0 else 0
+        lastIndex = max(1, *(actor.index + indexOffset for actor in self.actorList))
         self.ootEnumActorID = [("None", f"{i} (Deleted from the XML)", "None") for i in range(lastIndex)]
         self.ootEnumActorID.insert(0, ("Custom", "Custom Actor", "Custom"))
 
@@ -142,7 +145,7 @@ class Z64_ActorData:
 
         i = 1
         for actor in self.actorList:
-            self.ootEnumActorID[actor.index] = (actor.id, actor.name, actor.id)
+            self.ootEnumActorID[actor.index + indexOffset] = (actor.id, actor.name, actor.id)
             if actor.category == "ACTORCAT_DOOR":
                 self.ootEnumTransitionActorID[i] = (actor.id, actor.name, actor.id)
                 i += 1
