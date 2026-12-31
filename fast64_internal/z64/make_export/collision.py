@@ -11,8 +11,8 @@ from .object_export import ObjectExport, ObjectExportProperties
 class Z64_MakeCollisionProperties(ObjectExportProperties):
     include_children: BoolProperty(name="Include Child Objects", default=True)
 
-    def draw_props(self, layout: UILayout, default_path: str):
-        super().draw_props(layout, default_path)
+    def draw_props(self, layout: UILayout):
+        super().draw_props(layout)
         layout.prop(self, "include_children")
 
 
@@ -25,6 +25,10 @@ class CollisionExport(ObjectExport):
     def default_path(cls, obj: Object):
         return f"{toAlnum(obj.name)}_collision"
 
+    @classmethod
+    def default_symbol(cls, obj: Object):
+        return f"{toAlnum(obj.name)}_collisionHeader"
+
     def export(self):
         self.select()
         # Stands in for OOTCollisionExportSettings
@@ -36,6 +40,6 @@ class CollisionExport(ObjectExport):
             filename=self.filename,
             includeChildren=self.props.include_children,
         )
-        degen_tris = CollisionHeader.export(self.obj, self.transform(), settings)
+        degen_tris = CollisionHeader.export(self.obj, self.transform(), settings, self.symbol)
         for mesh, material in degen_tris or []:
             print(f"Warning: {self.name}: skipped degenerate tris in mesh {mesh} (material {material})")

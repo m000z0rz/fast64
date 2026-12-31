@@ -9,7 +9,8 @@ Each type of export is a module here with a class that has:
 - ``find(context)``: a classmethod returning one instance per export declared in the .blend
 - ``name``: identifies the export in messages
 - ``outputs()``: the absolute paths of the files it writes
-- ``export()``: writes them
+- ``symbols()``: the names other code uses for the exported data, checked for duplicates
+- ``export()``: writes the files
 
 Types declared on an object also have ``key``, ``label`` and ``properties`` (see ``object_export.py``). Everything
 else, such as which settings a type needs, is up to the type.

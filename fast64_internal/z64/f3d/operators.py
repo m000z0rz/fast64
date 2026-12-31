@@ -50,13 +50,14 @@ def ootConvertMeshToC(
     DLFormat: DLFormat,
     saveTextures: bool,
     settings: OOTDLExportSettings,
+    symbol: Optional[str] = None,
 ):
     folderName = settings.folder
     exportPath = bpy.path.abspath(settings.customPath)
     isCustomExport = settings.isCustom
     removeVanillaData = settings.removeVanillaData
 
-    obj_name = toAlnum(originalObj.name)
+    obj_name = symbol or toAlnum(originalObj.name)
     assert obj_name is not None
 
     filename = toAlnum(settings.filename) if settings.isCustomFilename else obj_name

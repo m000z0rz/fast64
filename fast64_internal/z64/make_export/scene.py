@@ -36,6 +36,9 @@ class Z64SceneExport:
         files = [f"{scene.name}.c", f"{scene.name}.h", *(f"{room.name}.c" for room in scene.rooms.entries)]
         return [os.path.join(folder, file) for file in files]
 
+    def symbols(self):
+        return []  # Scene symbols start with the scene's name, so they can't clash with an object's
+
     def export(self):
         bpy.ops.object.oot_export_level()
 

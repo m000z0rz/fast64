@@ -267,9 +267,12 @@ class CollisionHeader:
         return col_header, degen_tris_found_in
 
     @staticmethod
-    def export(original_obj: Object, transform: Matrix, settings: OOTCollisionExportSettings):
+    def export(
+        original_obj: Object, transform: Matrix, settings: OOTCollisionExportSettings, symbol: Optional[str] = None
+    ):
         """Exports collision data as C files, this should be called to do a separate export from the scene."""
-        name = toAlnum(original_obj.name)
+        symbol = symbol or f"{toAlnum(original_obj.name)}_collisionHeader"
+        name = symbol.removesuffix("_collisionHeader")
         filename = settings.filename if settings.isCustomFilename else f"{name}_collision"
         exportPath = ootGetObjectPath(
             settings.customExport, bpy.path.abspath(settings.exportPath), settings.folder, True
@@ -288,7 +291,7 @@ class CollisionHeader:
         if not obj.ignore_collision:
             # create the collision header
             col_header, degen_tris_found_in = CollisionHeader.new(
-                f"{name}_collisionHeader",
+                symbol,
                 name,
                 obj,
                 transform,

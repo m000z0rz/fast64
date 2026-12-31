@@ -27,10 +27,10 @@ def find_exports(context):
 
     owners = {}
     for export in exports:
-        for path in export.outputs():
-            if path in owners:
-                raise PluginError(f"{owners[path]} and {export.name} both write {path}.")
-            owners[path] = export.name
+        for output in (*export.outputs(), *export.symbols()):
+            if output in owners:
+                raise PluginError(f"{owners[output]} and {export.name} both write {output}.")
+            owners[output] = export.name
     return exports
 
 

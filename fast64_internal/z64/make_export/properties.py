@@ -35,7 +35,7 @@ class Z64_MakeExportPanel(Panel):
             box = self.layout.box().column()
             box.prop(props, "enabled", text=export_type.label)
             if props.enabled:
-                props.draw_props(box, export_type.default_path(context.object))
+                export_type.draw(box, context.object)
 
 
 classes = (*(t.properties for t in object_export_types), Z64_MakeExports)
