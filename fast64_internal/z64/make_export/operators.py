@@ -8,6 +8,7 @@ from bpy.utils import register_class, unregister_class
 
 from ...game_data import game_data
 from ...utility import PluginError, raisePluginError
+from .animation import Z64_MakeAnimationAdd, Z64_MakeAnimationRemove
 from .properties import object_export_types
 from .scene import Z64SceneExport
 
@@ -119,7 +120,7 @@ class Z64_MakeExport(Operator):
             return {"CANCELLED"}
 
 
-classes = (Z64_MakeListExports, Z64_MakeExport)
+classes = (Z64_MakeListExports, Z64_MakeExport, Z64_MakeAnimationAdd, Z64_MakeAnimationRemove)
 
 
 def make_export_ops_register():

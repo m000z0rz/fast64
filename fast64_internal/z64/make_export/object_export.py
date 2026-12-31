@@ -35,7 +35,11 @@ class ObjectExport:
         self.obj = obj
         self.props = self.get_props(obj)
         self.name = f"{obj.name} ({self.label})"
-        self.folder, self.filename = os.path.split(os.path.normpath(abspath("//" + self.get_path(obj))))
+        self.set_output(self.get_path(obj))
+
+    def set_output(self, path: str):
+        """Sets where to write from a path without extension, relative to the .blend"""
+        self.folder, self.filename = os.path.split(os.path.normpath(abspath("//" + path)))
         self.check_name(self.filename)
 
     def check_name(self, name: str):
@@ -55,6 +59,15 @@ class ObjectExport:
     @classmethod
     def get_path(cls, obj: Object) -> str:
         return cls.get_props(obj).path or cls.default_path(obj)
+
+    @classmethod
+    def draw_panel(cls, layout: UILayout, obj: Object):
+        """Draws everything about this type of export on an object"""
+        props = cls.get_props(obj)
+        box = layout.box().column()
+        box.prop(props, "enabled", text=cls.label)
+        if props.enabled:
+            cls.draw(box, obj)
 
     @classmethod
     def draw(cls, layout: UILayout, obj: Object):

@@ -2,11 +2,12 @@ from bpy.props import PointerProperty
 from bpy.types import Object, Panel, PropertyGroup
 from bpy.utils import register_class, unregister_class
 
+from .animation import AnimationExport, Z64_MakeAnimation
 from .collision import CollisionExport
 from .display_list import DisplayListExport
 from .icon import IconExport
 
-object_export_types = (DisplayListExport, CollisionExport, IconExport)
+object_export_types = (DisplayListExport, CollisionExport, IconExport, AnimationExport)
 
 
 class Z64_MakeExports(PropertyGroup):
@@ -32,16 +33,11 @@ class Z64_MakeExportPanel(Panel):
 
     def draw(self, context):
         for export_type in object_export_types:
-            if context.object.type != export_type.object_type:
-                continue
-            props = export_type.get_props(context.object)
-            box = self.layout.box().column()
-            box.prop(props, "enabled", text=export_type.label)
-            if props.enabled:
-                export_type.draw(box, context.object)
+            if context.object.type == export_type.object_type:
+                export_type.draw_panel(self.layout, context.object)
 
 
-classes = (*(t.properties for t in object_export_types), Z64_MakeExports)
+classes = (Z64_MakeAnimation, *(t.properties for t in object_export_types), Z64_MakeExports)
 
 
 def make_export_props_register():
