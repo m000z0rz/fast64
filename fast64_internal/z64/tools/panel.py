@@ -15,6 +15,7 @@ from .operators import (
     Z64_AddAnimatedMaterial,
     Z64_AddActorCutscenes,
 )
+from .play import Z64_Play, Z64_PlayStop, draw_play, play_unregister
 from .project_files import find_in_project
 
 
@@ -49,6 +50,8 @@ class OoT_ToolsPanel(OOT_Panel):
         if find_in_project(ACTOR_MODELS_FOLDER) is not None:
             self.layout.prop(context.scene.fast64.oot, "show_actor_models")
 
+        draw_play(self.layout)
+
 
 oot_operator_panel_classes = [
     OoT_ToolsPanel,
@@ -66,6 +69,8 @@ toolOpsToRegister = [
     Z64_AddAnimatedMaterial,
     Z64_AddActorCutscenes,
     Z64_AddPlayer,
+    Z64_Play,
+    Z64_PlayStop,
 ]
 
 
@@ -86,6 +91,7 @@ def oot_operator_register():
 
 
 def oot_operator_unregister():
+    play_unregister()
     actor_models_unregister()
     for cls in reversed(toolOpsToRegister):
         unregister_class(cls)
