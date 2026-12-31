@@ -195,7 +195,7 @@ def parseSpawnList(
             actorProp = spawnProp.actor
 
             if not is_oot_features():
-                actorProp.actor_cs_index = spawn_flags[1]
+                spawnProp.player_cs_index = spawn_flags[1]
 
             setCustomProperty(actorProp, "actor_id", actorID, game_data.z64.actors.ootEnumActorID)
             set_actor_params(actorProp, actorID, actorParam)

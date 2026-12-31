@@ -749,6 +749,15 @@ class OOTEntranceProperty(PropertyGroup):
     customActor: BoolProperty(name="Use Custom Actor")
     actor: PointerProperty(type=OOTActorProperty)
 
+    # MM only, separate from `actor.actor_cs_index` because that one defaults to 127 (none)
+    player_cs_index: IntProperty(
+        min=0,
+        max=127,
+        default=0,
+        description="Index of the first 'CutsceneEntry' of the player's cutscenes (get item, ocarina, death...). "
+        "127 means none, which is also what's exported if the scene has no actor cutscenes",
+    )
+
     tiedRoom: PointerProperty(
         type=Object,
         poll=lambda self, object: self.isRoomEmptyObject(object),
@@ -786,8 +795,7 @@ class OOTEntranceProperty(PropertyGroup):
             paramBox.prop(self.actor, "params_custom", text="")
 
         if not is_oot_features():
-            prop_split(box, self.actor, "actor_cs_index", "Actor CS Index")
-            box.label(text="First 'CutsceneEntry' of the player's cutscenes, usually 0 (127: none).", icon="INFO")
+            prop_split(box, self, "player_cs_index", "Player CS Index")
 
         headerProps: OOTActorHeaderProperty = entranceProp.actor.headerSettings
         headerProps.draw_props(box, "Entrance", altSceneProp, objName)

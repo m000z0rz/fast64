@@ -46,7 +46,17 @@ class SceneHeader:
         target_name: Optional[str],
         col_header: CollisionHeader,
     ):
-        entranceActors = SceneEntranceActors.new(f"{name}_playerEntryList", sceneObj, transform, headerIndex)
+        actor_cs = None
+        if not is_oot_features():
+            actor_cs = SceneActorCutscene.new(f"{name}_ActorCutscene", sceneObj, transform, headerIndex)
+
+        entranceActors = SceneEntranceActors.new(
+            f"{name}_playerEntryList",
+            sceneObj,
+            transform,
+            headerIndex,
+            actor_cs is not None and actor_cs.is_used(),
+        )
 
         animated_materials = None
         if use_mat_anim and not is_oot_features():
@@ -67,9 +77,7 @@ class SceneHeader:
             ScenePathways.new(f"{name}_pathway", sceneObj, transform, headerIndex),
             SceneMapData.new(f"{name}_mapData", props, sceneObj, transform) if not is_oot_features() else None,
             animated_materials,
-            SceneActorCutscene.new(f"{name}_ActorCutscene", sceneObj, transform, headerIndex)
-            if not is_oot_features()
-            else None,
+            actor_cs,
         )
 
     def getC(self):

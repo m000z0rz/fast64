@@ -213,7 +213,7 @@ class SceneEntranceActors:
     entries: list[EntranceActor]
 
     @staticmethod
-    def new(name: str, sceneObj: Object, transform: Matrix, headerIndex: int):
+    def new(name: str, sceneObj: Object, transform: Matrix, headerIndex: int, has_actor_cs: bool):
         """Returns the entrance actor list based on empty objects with the type 'Entrance'"""
 
         entranceActorFromIndex: dict[int, EntranceActor] = {}
@@ -242,8 +242,10 @@ class SceneEntranceActors:
 
                     # MM seems to use degrees directly
                     rot = [f"SPAWN_ROT_FLAGS({round(r * (180 / 0x8000))}, 0x00)" for r in rot]
-                    # the player looks up its cutscenes (get item, ocarina, death...) starting from this index
-                    rot[1] = rot[1].replace("0x00", f"0x{actorProp.actor_cs_index & 0x7F:02X}")
+                    # The player looks up its cutscenes (get item, ocarina, death...) starting from this index.
+                    # Without an actor cutscene list it must be "none", the game would read an invalid list otherwise.
+                    cs_index = entranceProp.player_cs_index if has_actor_cs else 0x7F
+                    rot[1] = rot[1].replace("0x00", f"0x{cs_index:02X}")
                     entranceActor.rot = ", ".join(rot)
 
                 # force custom params for MM (temp solution until the xml is documented properly)
